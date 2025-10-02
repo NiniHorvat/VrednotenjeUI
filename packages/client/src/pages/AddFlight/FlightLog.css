@@ -1,0 +1,209 @@
+/* --- Page container --- */
+.flight-log-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  min-height: calc(100vh - 60px);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Card container --- */
+.flight-log-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 900px;      /* optimalna širina za tabelo */
+  margin: 0 1rem;        /* malo roba na levi/desni */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow-x: auto;      /* scroll, če tabela presega širino */
+}
+
+.flight-log-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Card header --- */
+.flight-log-card h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 2.25rem;
+  color: #2a3a67;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* --- Tabela --- */
+.flight-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* fiksna širina stolpcev, da se ne razteza ob urejanju */
+  font-size: 1rem;
+  color: #2d3748;
+}
+
+.flight-table th,
+.flight-table td {
+  border: 1.5px solid #cbd5e0;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+
+.flight-table th {
+  background-color: #f0f4f8;
+  font-weight: 700;
+  color: #2a3a67;
+}
+
+.flight-table tbody tr:hover {
+  background-color: #e6f2ff;
+}
+
+/* --- Action Buttons (urejanje, brisanje, shranjevanje) --- */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.action-buttons button,
+.edit-buttons button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  margin-right: 8px;
+  min-width: 80px;
+  color: white;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+}
+
+/* Primary (Uredi / Shrani) */
+.btn-primary {
+  background: linear-gradient(90deg, #5ee24a, #35bd67);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #357abd, #2c5ea8);
+}
+
+/* Danger (Izbriši) */
+.btn-danger {
+  background: linear-gradient(90deg, #e53e3e, #b53030);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(90deg, #9b2c2c, #6a1c1c);
+}
+
+/* Secondary (Prekliči) */
+.btn-secondary {
+  background: #a0aec0;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #718096;
+}
+
+/* --- Obrazec za urejanje (inputi in label) --- */
+.edit-form label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #2a3a67;
+}
+
+input[type="text"],
+input[type="time"],
+input[type="datetime-local"],
+input[type="number"] {
+  width: 100%;           /* input zavzame celotno širino celice */
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 2px solid #cbd5e0;
+  font-size: 1rem;
+  transition: border-color 0.25s ease;
+  background-color: #f9fafb;
+  color: #2d3748;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="time"]:focus,
+input[type="datetime-local"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #4a90e2;
+  background-color: #fff;
+}
+
+/* --- Responsive prilagoditve --- */
+@media (max-width: 900px) {
+  .flight-log-card {
+    max-width: 100%;
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+  }
+
+  .flight-table th,
+  .flight-table td {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .action-buttons button,
+  .edit-buttons button {
+    min-width: 70px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    height: 32px;
+  }
+}
+.flight-table th.potniki,
+.flight-table td.potniki {
+  width: 100px; /* ali kakšna širina ti ustreza */
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.action-buttons {
+  display: flex;
+  gap: 8px;              /* razmak med gumbi */
+  justify-content: flex-end; /* poravnava desno v stolpcu */
+  align-items: center;
+}
+.action-buttons {
+  display: flex;
+  flex-direction: column;  /* to naredi gumbe navpične */
+  gap: 8px;                /* razmak med gumbi */
+  align-items: flex-end;   /* poravnaj gumbe desno */
+}
+
+
+@media (max-width: 620px) {
+  .flight-log-card {
+    padding: 2rem 1.5rem;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .flight-log-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+}

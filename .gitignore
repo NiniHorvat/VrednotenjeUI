@@ -1,0 +1,7 @@
+# ignore all node_modules folders anywhere
+**/node_modules/
+
+npm-debug.log*
+.DS_Store
+.env
+

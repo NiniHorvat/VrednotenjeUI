@@ -1,0 +1,320 @@
+/* Base styling */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #333;
+}
+
+/* Main dashboard container */
+.dashboard {
+  max-width: 1440px;
+  min-width: 1000px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Weather Section */
+.weather-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.weather-section h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Next 3h large card */
+.next-3h-forecast {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.forecast-card.large {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.forecast-card.large:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+}
+
+.forecast-card.large img {
+  width: 72px;
+  height: 72px;
+  margin: 0.5rem 0;
+}
+
+.forecast-card.large strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #1a202c;
+}
+
+.forecast-card.large p {
+  margin: 0.25rem 0;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+/* Daily Forecast (smaller cards) */
+.daily-forecast {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.forecast-card.small {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  width: 120px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.forecast-card.small:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.forecast-card.small img {
+  width: 48px;
+  height: 48px;
+  margin: 0.5rem 0;
+}
+
+.forecast-card.small strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: #2d3748;
+}
+
+.forecast-card.small p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 0.85rem;
+}
+
+/* Bottom Section */
+.bottom-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Column panels */
+.left-panel,
+.center-panel,
+.right-panel {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.center-panel {
+  min-width: 440px;
+  flex: 1;
+}
+
+.left-panel h3,
+.center-panel h3,
+.right-panel h3 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+/* Input and mic layout */
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  margin-bottom: 1rem;
+}
+
+.search-input-container {
+  position: relative;
+  flex: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  transition: border 0.2s ease;
+}
+
+.search-input.listening {
+  border: 2px solid limegreen;
+}
+
+.mic-button {
+  position: absolute;
+  right: 5px;
+  top: 25%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 5px;
+  color: #666;
+}
+
+.mic-button.listening {
+  color: limegreen;
+  animation: pulse 1s infinite;
+}
+
+.search-button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: none;
+  background-color: #007bff;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-button:hover {
+  background-color: #0056b3;
+}
+
+/* Lists */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tabs {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+li strong {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+li span {
+  color: #666;
+}
+
+.airport-meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.airport-item {
+  cursor: pointer;
+}
+
+.search-results {
+  margin-top: 1rem;
+}
+
+/* Section headings */
+.right-panel h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* Base theme button */
+.btn-secondary {
+  display: inline-block;
+  background-color: #3182ce;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e0;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+.quick-access-box {
+  background: #f1f5f9;
+  border-radius: 16px;
+  margin: 2rem auto;
+  padding: 2rem;
+  margin-left: 0rem;
+  width: 300px;
+  min-height: 200px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+}
+
+.quick-access-box h3 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,5 @@
+v rootu zaženi docker-compose up in se bo pognal server (kasneje še baza) na portu 5000
+
+V rootu napiši npm run start:client in se bo zagnal app na portu 3000
+
+Da se daš v admina docker-compose exec server npx knex seed:run

@@ -1,0 +1,18 @@
+{
+  "proxy": "http://localhost:5000",
+  "name": "log2fly",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/client",
+    "packages/server"
+  ],
+  "scripts": {
+    "start:client": "npm --workspace client start",
+    "build:client": "npm --workspace client run build",
+    "start:server": "npm --workspace server run dev"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
